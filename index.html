@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scale X - Governação & Partnership</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        space: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            orange: '#ff5500',
+                            orangeHover: '#e04a00',
+                            darkBg: '#070707',
+                            cardBg: '#0e0e0e',
+                            border: '#1f1f1f'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #070707; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0c0c0c; }
+        ::-webkit-scrollbar-thumb { background: #222; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff5500; }
+    </style>
+</head>
+<body class="text-neutral-200 min-h-screen flex flex-col selection:bg-brand-orange selection:text-white">
+
+    <header class="border-b border-neutral-800 bg-[#0c0c0c] sticky top-0 z-50 px-4 py-3 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="relative w-12 h-12 flex-shrink-0 bg-neutral-900 p-1.5 rounded-full border border-neutral-800">
+                    <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" stroke="#ff5500" stroke-width="4" />
+                        <path d="M 30,35 L 58,35 L 43,50 L 68,50 L 53,65 L 30,65" stroke="#ff5500" stroke-width="6" stroke-linecap="miter" stroke-linejoin="miter" />
+                        <path d="M 60,35 L 70,35 L 45,65 L 35,65" fill="#ff5500" />
+                        <path d="M 40,42 L 30,52" stroke="#ff5500" stroke-width="6" stroke-linecap="square" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xl font-black tracking-tight text-white font-space">SCALE <span class="text-brand-orange">X</span></h1>
+                        <span class="bg-[#ff5500]/10 text-brand-orange text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-widest border border-[#ff5500]/20">Fase de Fundação</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex flex-wrap gap-1 bg-neutral-900 p-1 rounded-xl border border-neutral-800 w-full lg:w-auto">
+                <button onclick="switchTab('simulador')" id="tab-simulador" class="tab-btn flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-bold transition-all bg-brand-orange text-white">Simulador Ativo</button>
+                <button onclick="switchTab('trilha')" id="tab-trilha" class="tab-btn flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-bold transition-all text-neutral-400 hover:text-white">Crescimento Financeiro</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 flex-grow w-full">
+        <div id="section-simulador" class="space-y-6 animate-fadeIn">
+            <div class="bg-brand-cardBg p-6 rounded-2xl border border-neutral-800">
+                <h3 class="text-sm font-bold text-white uppercase mb-4">Simulador de Divisão Scale X</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="text-xs text-neutral-400 block mb-2 font-bold uppercase">Valor do Contrato (R$)</label>
+                        <input type="number" id="input-val" value="10000" oninput="calc()" class="w-full bg-neutral-900 border border-neutral-700 rounded-xl p-4 text-2xl font-mono font-bold text-white">
+                    </div>
+                    <div id="results" class="bg-neutral-950 p-4 rounded-xl border border-brand-orange/20 space-y-2 text-xs">
+                        </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="section-trilha" class="hidden space-y-6 animate-fadeIn">
+             <div class="bg-brand-cardBg p-6 rounded-2xl border border-neutral-800 text-center">
+                <h3 class="text-lg font-bold text-white uppercase font-space">Trilha do Financeiro</h3>
+                <p class="text-xs text-neutral-400 mt-2">O ganho cresce conforme a demanda aumenta.</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function switch
